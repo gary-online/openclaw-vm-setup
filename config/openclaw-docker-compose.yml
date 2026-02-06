@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  openclaw:
+    image: ghcr.io/openclaw/openclaw:latest
+    container_name: openclaw
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # Persist OpenClaw data
+      - openclaw-data:/data
+      # Optional: Mount local files for development
+      # - ./local-files:/workspace
+    environment:
+      # Basic configuration
+      - OPENCLAW_PORT=8080
+      # Add any additional environment variables here
+      # - OPENCLAW_API_KEY=your-api-key
+    # Optional: Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+
+volumes:
+  openclaw-data:
+    driver: local
